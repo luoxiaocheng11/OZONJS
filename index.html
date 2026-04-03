@@ -3,15 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="利润计算器">
-<title>电商利润计算器</title>
+<meta name="apple-mobile-app-capable" content="yes">
+<title>OZON利润计算器</title>
 <style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
 }
 body {
   background: #f2f2f7;
@@ -71,9 +70,9 @@ input {
 }
 </style>
 </head>
-
 <body>
-<div class="title">电商利润计算器</div>
+
+<div class="title">OZON利润计算器</div>
 
 <div class="card">
   <div class="row">
@@ -81,7 +80,7 @@ input {
     <input type="number" id="price" placeholder="输入售价" oninput="calc()">
   </div>
   <div class="row">
-    <div class="label">平台抽点（13.2%）</div>
+    <div class="label">平台抽点(13.2%)</div>
     <div class="value gray" id="platformFee">0.000</div>
   </div>
 </div>
@@ -97,7 +96,7 @@ input {
   </div>
   <div class="row">
     <div class="label">尾程配送费</div>
-    <div class="value gray">1.65</div>
+    <input type="number" id="finalDelivery" value="1.65" oninput="calc()">
   </div>
 </div>
 
@@ -119,25 +118,19 @@ input {
 
 <script>
 function calc() {
-  const price = +document.getElementById('price').value || 0
-  const weight = +document.getElementById('weight').value || 0
-  const adFee = +document.getElementById('adFee').value || 0
-  const cost = +document.getElementById('cost').value || 0
+  const price = +document.getElementById('price').value || 0;
+  const weight = +document.getElementById('weight').value || 0;
+  const adFee = +document.getElementById('adFee').value || 0;
+  const cost = +document.getElementById('cost').value || 0;
+  const finalDelivery = +document.getElementById('finalDelivery').value || 1.65;
 
-  // 固定费用
-  const finalDeliveryFee = 1.65
+  const platformFee = price * 0.132;
+  const expressFee = 2.85 + weight * 0.0235;
+  const profit = price - platformFee - expressFee - finalDelivery - adFee - cost;
 
-  // 自动计算
-  const platformFee = price * 0.132
-  const expressFee = 2.85 + weight * 0.0235
-
-  // 利润公式
-  const profit = price - platformFee - expressFee - finalDeliveryFee - adFee - cost
-
-  // 实时显示
-  document.getElementById('platformFee').innerText = platformFee.toFixed(3)
-  document.getElementById('expressFee').innerText = expressFee.toFixed(3)
-  document.getElementById('profit').innerText = profit.toFixed(3)
+  document.getElementById('platformFee').innerText = platformFee.toFixed(3);
+  document.getElementById('expressFee').innerText = expressFee.toFixed(3);
+  document.getElementById('profit').innerText = profit.toFixed(3);
 }
 </script>
 </body>
