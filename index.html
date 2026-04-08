@@ -125,7 +125,7 @@ function calc() {
   const finalDelivery = +document.getElementById('finalDelivery').value || 1.65;
 
   const platformFee = price * 0.132;
-  const expressFee = 2.85 + weight * 0.0235;
+  const expressFee = 3.12 + weight * 0.026;
   const profit = price - platformFee - expressFee - finalDelivery - adFee - cost;
 
   document.getElementById('platformFee').innerText = platformFee.toFixed(3);
